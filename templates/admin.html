@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Smart Farm Connect</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>🌱 Admin Dashboard</h1>
+        <p>Smart Farm Connect Management Panel</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/farmer">Farmer Portal</a>
+        <a href="/customer">Customer Portal</a>
+        <a href="/booking">Booking</a>
+    </nav>
+
+    <section>
+        <h2>📦 All Farm Products</h2>
+
+        {% if products %}
+
+            {% for product in products %}
+
+                <div class="service-card">
+                    <h3>{{ product['product_name'] }}</h3>
+
+                    <p><strong>Farmer:</strong>
+                        {{ product['farmer_name'] }}</p>
+
+                    <p><strong>Quantity:</strong>
+                        {{ product['quantity'] }} kg</p>
+
+                    <p><strong>Price:</strong>
+                        ₹{{ product['price'] }} per kg</p>
+
+                    <p><strong>Harvest Date:</strong>
+                        {{ product['harvest_date'] }}</p>
+
+                    <p><strong>Location:</strong>
+                        {{ product['location'] }}</p>
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+            <p>No products available.</p>
+        {% endif %}
+    </section>
+
+    <section>
+        <h2>🛒 Customer Bookings</h2>
+
+        {% if bookings %}
+
+            {% for booking in bookings %}
+
+                <div class="service-card">
+                    <h3>Booking #{{ booking['id'] }}</h3>
+
+                    <p><strong>Customer:</strong>
+                        {{ booking['customer_name'] }}</p>
+
+                    <p><strong>Product:</strong>
+                        {{ booking['product_name'] or 'Unavailable' }}</p>
+
+                    <p><strong>Quantity:</strong>
+                        {{ booking['quantity'] }} kg</p>
+
+                    <p><strong>Contact:</strong>
+                        {{ booking['phone'] }}</p>
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+            <p>No bookings available.</p>
+        {% endif %}
+    </section>
+
+    <footer>
+        <h3>Smart Farm Connect 🌱</h3>
+        <p>Supporting Local Farmers, Connecting Communities.</p>
+    </footer>
+
+</body>
+</html>
