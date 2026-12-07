@@ -206,7 +206,7 @@ def admin_logout():
     session.clear()
     return redirect("/admin-login")
 
+create_tables()
 
 if __name__ == "__main__":
-    create_tables()
     app.run(debug=True)
