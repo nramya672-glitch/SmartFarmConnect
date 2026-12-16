@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Products - Smart Farm Connect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>📦 Farm Product Booking</h1>
+    <p>Fresh From Farms, Direct To You</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/customer">Customer Portal</a>
+    <a href="/my-orders">My Orders</a>
+</nav>
+
+<section>
+
+    <h2>Book Your Farm Products</h2>
+
+    <p>
+        <strong>Customer:</strong>
+        {{ session['customer_name'] }}
+    </p>
+
+    <p>
+        <strong>Phone:</strong>
+        {{ session['customer_phone'] }}
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Select Farm Product</label>
+
+        <select name="product_id" required>
+
+            <option value="">Select Product</option>
+
+            {% for product in products %}
+
+                <option value="{{ product['id'] }}">
+                    {{ product['product_name'] }}
+                    - ₹{{ product['price'] }}/kg
+                    ({{ product['quantity'] }} kg available)
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Quantity (kg)</label>
+
+        <input type="number"
+               name="quantity"
+               min="0.1"
+               step="0.1"
+               placeholder="Enter quantity"
+               required>
+
+        <label>Delivery Method</label>
+
+        <select name="delivery_method" required>
+
+            <option value="">Select Delivery Method</option>
+            <option value="pickup">Farm Pickup</option>
+            <option value="home">Home Delivery</option>
+
+        </select>
+
+        <label>Delivery Address (for home delivery)</label>
+
+        <textarea name="delivery_address"
+                  placeholder="Enter your delivery address"></textarea>
+
+        <label>Payment Method</label>
+
+        <select name="payment_method" required>
+
+            <option value="">Select Payment Method</option>
+            <option value="COD">Cash on Delivery</option>
+            <option value="Online">Online Payment (Demo)</option>
+
+        </select>
+
+        <button type="submit">
+            Confirm Booking
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/customer">Back to Customer Portal</a>
+
+</section>
+
+<footer>
+    <h3>Smart Farm Connect 🌱</h3>
+    <p>Fresh From Farms, Direct To You</p>
+</footer>
+
+</body>
+</html>

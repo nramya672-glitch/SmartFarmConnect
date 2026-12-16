@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Partner Registration - Smart Farm Connect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .register-container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.12);
+        }
+
+        .register-container h2 {
+            text-align: center;
+            color: #267343;
+        }
+
+        .register-container input,
+        .register-container select {
+            width: 100%;
+            padding: 12px;
+            margin: 9px 0 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .register-container button {
+            width: 100%;
+            padding: 13px;
+            background: #e5a928;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .register-container button:hover {
+            background: #d39517;
+        }
+
+        .message {
+            text-align: center;
+            color: #267343;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 Smart Farm Connect</h1>
+    <p>Fresh From Farms, Direct To You</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/delivery-login">Delivery Partner Login</a>
+</nav>
+
+<div class="register-container">
+
+    <h2>Delivery Partner Registration</h2>
+
+    <p class="message">
+        Register with Smart Farm Connect to receive delivery assignments.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="/delivery-register">
+
+        <label>Full Name</label>
+        <input type="text" name="full_name"
+               placeholder="Enter your full name" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone"
+               placeholder="10-digit phone number"
+               pattern="[0-9]{10}" maxlength="10" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email"
+               placeholder="Enter your email">
+
+        <label>Service Area</label>
+        <input type="text" name="service_area"
+               placeholder="Enter your delivery area" required>
+
+        <label>Vehicle Type</label>
+        <select name="vehicle_type" required>
+            <option value="">Select Vehicle</option>
+            <option value="Bicycle">Bicycle</option>
+            <option value="Two Wheeler">Two Wheeler</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Create Password</label>
+        <input type="password" name="password"
+               placeholder="Minimum 8 characters"
+               minlength="8" required>
+
+        <button type="submit">Register Now</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

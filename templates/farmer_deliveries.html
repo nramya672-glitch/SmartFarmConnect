@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farmer Delivery Management - Smart Farm Connect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🚚 Farmer Delivery Management</h1>
+    <p>Assign Delivery Partners to Customer Orders</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/farmer">Farmer Portal</a>
+    <a href="/customer">Customer Portal</a>
+</nav>
+
+<section>
+
+    <h2>Home Delivery Orders</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if deliveries %}
+
+        {% for order in deliveries %}
+
+            <div class="service-card">
+
+                <h3>Order #{{ order['booking_id'] }}</h3>
+
+                <p>
+                    <strong>Product:</strong>
+                    {{ order['product_name'] }}
+                </p>
+
+                <p>
+                    <strong>Farmer:</strong>
+                    {{ order['farmer_name'] }}
+                </p>
+
+                <p>
+                    <strong>Customer:</strong>
+                    {{ order['customer_name'] }}
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    {{ order['phone'] }}
+                </p>
+
+                <p>
+                    <strong>Quantity:</strong>
+                    {{ order['quantity'] }} kg
+                </p>
+
+                <p>
+                    <strong>Address:</strong>
+                    {{ order['delivery_address'] }}
+                </p>
+
+                <p>
+                    <strong>Delivery Status:</strong>
+                    {{ order['delivery_status'] }}
+                </p>
+
+                <p>
+                    <strong>Assigned Partner:</strong>
+                    {{ order['partner_name'] or 'Not assigned' }}
+                </p>
+
+                {% if order['delivery_status'] != 'Cancelled'
+                      and order['delivery_status'] != 'Delivered' %}
+
+                    <form method="POST" action="/assign-delivery">
+
+                        <input type="hidden"
+                               name="booking_id"
+                               value="{{ order['booking_id'] }}">
+
+                        <label>Select Delivery Partner</label>
+
+                        <select name="partner_id" required>
+
+                            <option value="">Choose Partner</option>
+
+                            {% for partner in partners %}
+
+                                <option value="{{ partner['id'] }}">
+                                    {{ partner['full_name'] }}
+                                    - {{ partner['phone'] }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <label>Delivery Charge (₹)</label>
+
+                        <input type="number"
+                               name="delivery_charge"
+                               min="0"
+                               step="0.01"
+                               value="{{ order['delivery_charge'] }}"
+                               required>
+
+                        <button type="submit">
+                            Assign Delivery Partner
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No home delivery orders available.</p>
+
+    {% endif %}
+
+</section>
+
+<footer>
+    <h3>Smart Farm Connect 🌱</h3>
+    <p>Fresh From Farms, Direct To You</p>
+</footer>
+
+</body>
+</html>

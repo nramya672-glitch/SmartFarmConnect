@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - Smart Farm Connect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .admin-section {
+            margin: 30px auto;
+            max-width: 1000px;
+            padding: 20px;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+        }
+
+        h2, h3 {
+            color: #267343;
+        }
+
+        .approve-btn {
+            background: #267343;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .reject-btn {
+            background: #c0392b;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .logout-btn {
+            display: inline-block;
+            background: #267343;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .status {
+            color: #b87900;
+            font-weight: bold;
+        }
+
+        .message {
+            color: #267343;
+            font-weight: bold;
+        }
+
+        .payment-box {
+            background: #f1f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .total-amount {
+            color: #267343;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .payment-status {
+            font-weight: bold;
+            color: #267343;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 Admin Dashboard</h1>
+    <p>Smart Farm Connect Management Panel</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/farmer">Farmer Portal</a>
+    <a href="/customer">Customer Portal</a>
+    <a href="/booking">Booking</a>
+    <a href="/farmer-deliveries">Manage Deliveries</a>
+</nav>
+
+<!-- FLASH MESSAGES -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+{% endwith %}
+
+
+<!-- FARM PRODUCTS -->
+
+<section class="admin-section">
+
+    <h2>📦 All Farm Products</h2>
+
+    {% if products %}
+
+        {% for product in products %}
+
+            <div class="admin-card">
+
+                <h3>{{ product['product_name'] }}</h3>
+
+                <p><strong>Farmer:</strong>
+                    {{ product['farmer_name'] }}</p>
+
+                <p><strong>Quantity:</strong>
+                    {{ product['quantity'] }} kg</p>
+
+                <p><strong>Price:</strong>
+                    ₹{{ product['price'] }} per kg</p>
+
+                <p><strong>Harvest Date:</strong>
+                    {{ product['harvest_date'] }}</p>
+
+                <p><strong>Location:</strong>
+                    {{ product['location'] }}</p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No products available.</p>
+
+    {% endif %}
+
+</section>
+
+
+<!-- CUSTOMER BOOKINGS -->
+
+<section class="admin-section">
+
+    <h2>🛒 Customer Bookings</h2>
+
+    {% if bookings %}
+
+        {% for booking in bookings %}
+
+            <div class="admin-card">
+
+                <h3>Booking #{{ booking['id'] }}</h3>
+
+                <p><strong>Customer:</strong>
+                    {{ booking['customer_name'] }}</p>
+
+                <p><strong>Product:</strong>
+                    {{ booking['product_name'] or 'Unavailable' }}</p>
+
+                <p><strong>Quantity:</strong>
+                    {{ booking['quantity'] }} kg</p>
+
+                <p><strong>Contact:</strong>
+                    {{ booking['phone'] }}</p>
+
+                <p><strong>Delivery Method:</strong>
+                    {{ booking['delivery_method'] }}</p>
+
+                <p><strong>Delivery Status:</strong>
+                    {{ booking['delivery_status'] }}</p>
+                    <form method="POST"
+      action="{{ url_for('admin_update_booking', booking_id=booking['id']) }}">
+
+    <label><strong>Update Booking Status:</strong></label>
+
+    <select name="delivery_status" required>
+
+    <option value="Confirmed"
+        {% if booking['delivery_status'] == 'Confirmed' %}selected{% endif %}>
+        Confirmed
+    </option>
+
+    <option value="Processing"
+        {% if booking['delivery_status'] == 'Processing' %}selected{% endif %}>
+        Processing
+    </option>
+
+    <option value="Ready for Pickup"
+        {% if booking['delivery_status'] == 'Ready for Pickup' %}selected{% endif %}>
+        Ready for Pickup
+    </option>
+
+    <option value="Cancelled"
+        {% if booking['delivery_status'] == 'Cancelled' %}selected{% endif %}>
+        Cancelled
+    </option>
+
+</select>
+
+    <button type="submit"
+            class="approve-btn"
+            onclick="return confirm('Update this booking status?');">
+        Update Status
+    </button>
+
+</form>
+
+                <p><strong>Assigned Partner:</strong>
+                    {{ booking['partner_name'] or 'Not Assigned' }}</p>
+
+                <hr>
+
+                <div class="payment-box">
+
+                    <h3>💰 Payment Summary</h3>
+
+                    <p><strong>Product Price:</strong>
+                        ₹{{ "%.2f"|format(booking['unit_price'] or 0) }}
+                        per kg
+                    </p>
+
+                    <p><strong>Product Subtotal:</strong>
+                        ₹{{ "%.2f"|format(booking['product_total'] or 0) }}
+                    </p>
+
+                    <p><strong>Delivery Charge:</strong>
+                        ₹{{ "%.2f"|format(booking['delivery_charge'] or 0) }}
+                    </p>
+
+                    <p class="total-amount">
+                        Total Amount:
+                        ₹{{ "%.2f"|format(booking['total_amount'] or 0) }}
+                    </p>
+
+                    <p><strong>Payment Method:</strong>
+                        {{ booking['payment_method'] }}
+                    </p>
+
+                    <p class="payment-status">
+                        <strong>Payment Status:</strong>
+                        {{ booking['payment_status'] }}
+                    </p>
+
+                    {% if booking['payment_reference'] %}
+                        <p><strong>Payment Reference:</strong>
+                            {{ booking['payment_reference'] }}
+                        </p>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No bookings available.</p>
+
+    {% endif %}
+
+</section>
+
+
+<!-- DELIVERY PARTNER MANAGEMENT -->
+
+<section class="admin-section">
+
+    <h2>🚚 Delivery Partner Registrations</h2>
+
+    {% if partners %}
+
+        {% for partner in partners %}
+
+            <div class="admin-card">
+
+                <h3>{{ partner['full_name'] }}</h3>
+
+                <p><strong>Phone:</strong>
+                    {{ partner['phone'] }}</p>
+
+                <p><strong>Email:</strong>
+                    {{ partner['email'] or 'Not provided' }}</p>
+
+                <p><strong>Service Area:</strong>
+                    {{ partner['service_area'] }}</p>
+
+                <p><strong>Vehicle:</strong>
+                    {{ partner['vehicle_type'] or 'Not specified' }}</p>
+
+                {% if partner['is_verified'] == 0 %}
+
+                    <p class="status">
+                        Status: Pending Verification
+                    </p>
+
+                    <form method="POST"
+                          action="{{ url_for('verify_partner', partner_id=partner['id']) }}">
+
+                        <button type="submit"
+                                name="action"
+                                value="approve"
+                                class="approve-btn">
+                            Approve
+                        </button>
+
+                        <button type="submit"
+                                name="action"
+                                value="reject"
+                                class="reject-btn"
+                                onclick="return confirm('Reject this registration?');">
+                            Reject
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <p style="color:green;">
+                        Status: Approved
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No delivery partner registrations yet.</p>
+
+    {% endif %}
+
+</section>
+
+
+<footer>
+
+    <h3>Smart Farm Connect 🌱</h3>
+
+    <p>Supporting Local Farmers, Connecting Communities.</p>
+
+    <a href="/admin-logout" class="logout-btn">
+        Admin Logout
+    </a>
+
+</footer>
+
+</body>
+</html>

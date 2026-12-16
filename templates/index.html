@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Farm Connect</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .hero {
+            text-align: center;
+            padding: 65px 20px;
+            background: linear-gradient(135deg, #14532d, #4d9b55);
+            color: white;
+            border-radius: 15px;
+            margin: 20px;
+        }
+
+        .hero h1 { font-size: 40px; }
+        .hero p { font-size: 18px; }
+
+        .hero a, .service a {
+            display: inline-block;
+            padding: 12px 22px;
+            margin: 10px;
+            background: #facc15;
+            color: #173b20;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .service {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 260px;
+            text-align: center;
+            box-shadow: 0 3px 12px #0002;
+        }
+
+        .service h2 { color: #216b36; }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #14532d;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 Smart Farm Connect</h1>
+    <p>Connecting Farmers Directly with Customers</p>
+</header>
+
+<section class="hero">
+
+    <h1>Fresh from Farms to Your Home</h1>
+
+    <p>
+        Support local farmers. Discover fresh produce.
+        Book your farm products easily.
+    </p>
+
+    <a href="/customer">Explore Products</a>
+    <a href="/farmer">Farmer Portal</a>
+
+</section>
+
+<h2 style="text-align:center;">Our Services</h2>
+
+<section class="services">
+
+    <div class="service">
+        <h2>👨‍🌾 Farmer Portal</h2>
+        <p>
+            Farmers can add products, update quantities,
+            prices and harvest dates.
+        </p>
+        <a href="/farmer">Open Portal</a>
+    </div>
+
+    <div class="service">
+        <h2>🛒 Customer Portal</h2>
+        <p>
+            Customers can explore available farm products
+            and their prices.
+        </p>
+        <a href="/customer">View Products</a>
+    </div>
+
+    <div class="service">
+        <h2>📦 Booking System</h2>
+        <p>
+            Pre-book fresh farm produce and receive
+            booking confirmation.
+        </p>
+        <a href="/booking">Book Products</a>
+    </div>
+
+    <div class="service">
+        <h2>🚚 Delivery Partner Registration</h2>
+        <p>
+            New delivery partners can register
+            and submit their details for admin approval.
+        </p>
+        <a href="/delivery-register">Register Now</a>
+    </div>
+
+    <div class="service">
+        <h2>🚴 Delivery Partner Login</h2>
+        <p>
+            Approved delivery partners can log in,
+            view assigned orders and update delivery status.
+        </p>
+        <a href="/delivery-login">Partner Login</a>
+    </div>
+
+    <div class="service">
+        <h2>🔍 Track My Order</h2>
+        <p>
+            Customers can check their booking status
+            and delivery partner details.
+        </p>
+        <a href="/track-order">Track Order</a>
+    </div>
+
+    <div class="service">
+        <h2>🔐 Admin Dashboard</h2>
+        <p>
+            Admin can manage products, bookings
+            and approve delivery partner registrations.
+        </p>
+        <a href="/admin-login">Admin Login</a>
+    </div>
+
+</section>
+
+<footer>
+    <h3>Smart Farm Connect 🌱</h3>
+    <p>
+        © 2026 Smart Farm Connect |
+        Supporting Local Farmers 🌾
+    </p>
+    <p>Fresh From Farms, Direct To You.</p>
+</footer>
+
+</body>
+</html>

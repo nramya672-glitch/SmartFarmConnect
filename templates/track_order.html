@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Order - Smart Farm Connect</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>📦 Track Your Order</h1>
+    <p>Know the status of your farm-fresh delivery</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/customer">Customer Portal</a>
+    <a href="/booking">Booking</a>
+</nav>
+
+<section>
+
+<h2>🔍 Enter Your Phone Number</h2>
+
+<form action="/track-order" method="POST">
+
+    <label>Customer Phone Number</label>
+
+    <input type="tel"
+           name="phone"
+           pattern="[0-9]{10}"
+           maxlength="10"
+           inputmode="numeric"
+           placeholder="Enter your 10-digit number"
+           required>
+
+    <button type="submit" class="btn">
+        Track Order
+    </button>
+
+</form>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+{% endwith %}
+
+{% if orders %}
+
+<hr>
+
+<h2>📋 Your Orders</h2>
+
+{% for order in orders %}
+
+<div class="card">
+
+    <h3>Booking #{{ order['id'] }}</h3>
+
+    <h3>📦 Order Details</h3>
+
+    <p><strong>Product:</strong>
+       {{ order['product_name'] }}</p>
+
+    <p><strong>Quantity:</strong>
+       {{ order['quantity'] }} kg</p>
+
+    <p><strong>Delivery Method:</strong>
+       {{ order['delivery_method'] }}</p>
+
+    <p><strong>Delivery Address:</strong>
+       {{ order['delivery_address'] or 'Farm Pickup' }}</p>
+
+    <p><strong>Delivery Status:</strong>
+       {{ order['delivery_status'] }}</p>
+
+    <p><strong>Delivery Partner:</strong>
+       {{ order['partner_name'] or 'Not assigned' }}</p>
+
+    <hr>
+
+    <h3>💰 Payment Details</h3>
+
+    <p><strong>Price per kg:</strong>
+       ₹{{ "%.2f"|format(order['unit_price'] or 0) }}</p>
+
+    <p><strong>Product Subtotal:</strong>
+       ₹{{ "%.2f"|format(order['product_total'] or 0) }}</p>
+
+    <p><strong>Delivery Charge:</strong>
+       ₹{{ "%.2f"|format(order['delivery_charge'] or 0) }}</p>
+
+    <h3>
+        Total Amount:
+        ₹{{ "%.2f"|format(order['total_amount'] or 0) }}
+    </h3>
+
+    <p><strong>Payment Method:</strong>
+       {{ order['payment_method'] }}</p>
+
+    <p><strong>Payment Status:</strong>
+       {{ order['payment_status'] }}</p>
+
+    {% if order['payment_reference'] %}
+        <p><strong>Payment Reference:</strong>
+           {{ order['payment_reference'] }}</p>
+    {% endif %}
+
+    {% if order['payment_method'] == 'Online'
+          and order['payment_status'] != 'Paid (Demo)' %}
+
+        <hr>
+
+        <h3>💳 Online Demo Payment</h3>
+
+        <p>
+            This is a simulated payment for your college project.
+            No real money will be transferred.
+        </p>
+
+        <form action="{{ url_for('simulate_payment', booking_id=order['id']) }}"
+              method="POST">
+
+            <input type="hidden"
+                   name="phone"
+                   value="{{ order['phone'] }}">
+
+            <button type="submit" class="btn">
+                Pay Online (Demo)
+            </button>
+
+        </form>
+
+    {% elif order['payment_status'] == 'Paid (Demo)' %}
+
+        <p>✅ Demo payment completed successfully!</p>
+
+    {% elif order['payment_method'] == 'COD' %}
+
+        <p>💵 Please pay when you receive your order.</p>
+
+    {% endif %}
+
+</div>
+
+<hr>
+
+{% endfor %}
+
+{% endif %}
+
+<a href="/" class="btn">Back to Home</a>
+
+</section>
+
+<footer>
+    <h3>Smart Farm Connect 🌱</h3>
+    <p>Fresh From Farms, Direct To You</p>
+</footer>
+
+</body>
+</html>
