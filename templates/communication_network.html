@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Communication Network - Smart Farm Connect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 Smart Farm Connect</h1>
+    <p>Communication Network Dashboard</p>
+</header>
+
+<main class="container">
+
+    <h2>📢 Communication Centre</h2>
+
+    <div class="card">
+        <h2>🔔 Total Notifications</h2>
+        <h3>{{ notification_count }}</h3>
+        <p>Website notifications created for customers.</p>
+    </div>
+
+    <h2>📨 Customer Notification History</h2>
+
+    {% if notifications %}
+
+        {% for notification in notifications %}
+
+            <div class="card">
+
+                <h3>🔔 {{ notification['message'] }}</h3>
+
+                <p>
+                    <strong>Customer:</strong>
+                    {{ notification['full_name'] }}
+                </p>
+
+                <p>
+                    <strong>Product:</strong>
+                    {{ notification['product_name'] or 'Product unavailable' }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ notification['notification_status'] }}
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    {{ notification['created_at'] }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card">
+            <p>No notifications available yet.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('admin') }}">
+        ⬅ Back to Admin Dashboard
+    </a>
+
+</main>
+
+</body>
+</html>

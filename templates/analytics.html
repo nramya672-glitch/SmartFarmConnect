@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Analytics - Smart Farm Connect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 Smart Farm Connect</h1>
+    <p>Project Analytics Dashboard</p>
+</header>
+
+<main class="container">
+
+    <h2>📊 Project Statistics</h2>
+
+    <div class="card">
+        <h3>🌾 Total Farmers</h3>
+        <h2>{{ farmer_count }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>🛒 Total Customers</h3>
+        <h2>{{ customer_count }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>🥬 Total Products</h3>
+        <h2>{{ product_count }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>📦 Total Bookings</h3>
+        <h2>{{ booking_count }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>✅ Completed Deliveries</h3>
+        <h2>{{ completed_count }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>⏳ Pending Orders</h3>
+        <h2>{{ pending_count }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>💳 Paid Orders</h3>
+        <h2>{{ payment_count }}</h2>
+    </div>
+
+    <div class="card">
+        <h2>📈 Booking Overview</h2>
+        <canvas id="bookingChart"></canvas>
+    </div>
+
+    <a href="{{ url_for('admin') }}">
+        Back to Admin Dashboard
+    </a>
+
+</main>
+
+<script>
+    const chartElement = document.getElementById("bookingChart");
+
+    new Chart(chartElement, {
+        type: "bar",
+
+        data: {
+            labels: [
+                "Farmers",
+                "Customers",
+                "Products",
+                "Bookings",
+                "Completed",
+                "Pending"
+            ],
+
+            datasets: [{
+                label: "Project Statistics",
+
+                data: [
+                    { farmer_count },
+                    { customer_count },
+                    { product_count },
+                    { booking_count },
+                    {impleted_count },
+                    {pending_count } ,     
+                    ],
+
+                backgroundColor: [
+                    "#4caf50",
+                    "#2196f3",
+                    "#8bc34a",
+                    "#ff9800",
+                    "#009688",
+                    "#f44336"
+                ]
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Products - Smart Farm Connect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        #deliveryMap {
+            height: 350px;
+            width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .map-section {
+            margin-top: 20px;
+        }
+
+        .map-note {
+            color: #267343;
+            font-size: 14px;
+        }
+
+        .location-btn {
+            background: #267343;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📦 Farm Product Booking</h1>
+    <p>Fresh From Farms, Direct To You</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/customer">Customer Portal</a>
+    <a href="/my-orders">My Orders</a>
+</nav>
+
+<section>
+
+    <h2>Book Your Farm Products</h2>
+
+    <p>
+        <strong>Customer:</strong>
+        {{ session['customer_name'] }}
+    </p>
+
+    <p>
+        <strong>Phone:</strong>
+        {{ session['customer_phone'] }}
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" id="bookingForm">
+
+        <label>Select Farm Product</label>
+
+        <select name="product_id" required>
+
+            <option value="">Select Product</option>
+
+            {% for product in products %}
+
+                <option value="{{ product['id'] }}">
+                    {{ product['product_name'] }}
+                    - ₹{{ product['price'] }}/kg
+                    ({{ product['quantity'] }} kg available)
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Quantity (kg)</label>
+
+        <input type="number"
+               name="quantity"
+               min="0.1"
+               step="0.1"
+               placeholder="Enter quantity"
+               required>
+
+        <label>Delivery Method</label>
+
+        <select name="delivery_method"
+                id="deliveryMethod"
+                required>
+
+            <option value="">Select Delivery Method</option>
+            <option value="pickup">Farm Pickup</option>
+            <option value="home">Home Delivery</option>
+
+        </select>
+
+        <label>Delivery Address (for home delivery)</label>
+
+        <textarea name="delivery_address"
+                  id="deliveryAddress"
+                  placeholder="Enter your delivery address"></textarea>
+
+        <!-- MAP SECTION -->
+
+        <div class="map-section" id="mapSection" hidden>
+
+            <h3>📍 Select Your Delivery Location</h3>
+
+            <p class="map-note">
+                Click on the map or drag the marker to select
+                your delivery location.
+            </p>
+
+            <button type="button"
+                    class="location-btn"
+                    onclick="getMyLocation()">
+                Use My Current Location
+            </button>
+
+            <div id="deliveryMap"></div>
+
+            <input type="hidden"
+                   name="latitude"
+                   id="latitude">
+
+            <input type="hidden"
+                   name="longitude"
+                   id="longitude">
+
+            <p id="locationStatus" class="map-note">
+                No location selected yet.
+            </p>
+
+        </div>
+
+        <label>Payment Method</label>
+
+        <select name="payment_method" required>
+
+            <option value="">Select Payment Method</option>
+            <option value="COD">Cash on Delivery</option>
+            <option value="Online">Online Payment (Demo)</option>
+
+        </select>
+
+        <button type="submit">
+            Confirm Booking
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/customer">Back to Customer Portal</a>
+
+</section>
+
+<footer>
+    <h3>Smart Farm Connect 🌱</h3>
+    <p>Fresh From Farms, Direct To You</p>
+</footer>
+
+<!-- Leaflet Map JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+    let map = null;
+    let marker = null;
+
+    const deliveryMethod =
+        document.getElementById("deliveryMethod");
+
+    const mapSection =
+        document.getElementById("mapSection");
+
+    const latitude =
+        document.getElementById("latitude");
+
+    const longitude =
+        document.getElementById("longitude");
+
+    const locationStatus =
+        document.getElementById("locationStatus");
+
+    function initializeMap() {
+
+        if (map !== null) {
+            return;
+        }
+
+        // Default map view: Bengaluru
+        map = L.map("deliveryMap").setView(
+            [12.9716, 77.5946], 12
+        );
+
+        L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                attribution: '&copy; OpenStreetMap contributors'
+            }
+        ).addTo(map);
+
+        map.on("click", function(event) {
+            setLocation(
+                event.latlng.lat,
+                event.latlng.lng
+            );
+        });
+    }
+
+    function setLocation(lat, lng) {
+
+        latitude.value = lat;
+        longitude.value = lng;
+
+        if (marker === null) {
+
+            marker = L.marker([lat, lng], {
+                draggable: true
+            }).addTo(map);
+
+            marker.on("dragend", function(event) {
+
+                const position =
+                    event.target.getLatLng();
+
+                setLocation(
+                    position.lat,
+                    position.lng
+                );
+
+            });
+
+        } else {
+
+            marker.setLatLng([lat, lng]);
+
+        }
+
+        map.setView([lat, lng], 16);
+
+        locationStatus.textContent =
+            "Location selected: " +
+            lat.toFixed(6) + ", " +
+            lng.toFixed(6);
+    }
+
+    function getMyLocation() {
+
+        if (!navigator.geolocation) {
+
+            alert("Location is not supported by this browser.");
+            return;
+
+        }
+
+        navigator.geolocation.getCurrentPosition(
+
+            function(position) {
+
+                setLocation(
+                    position.coords.latitude,
+                    position.coords.longitude
+                );
+
+            },
+
+            function() {
+
+                alert(
+                    "Unable to get your location. " +
+                    "Please select it manually on the map."
+                );
+
+            }
+
+        );
+
+    }
+
+    deliveryMethod.addEventListener("change", function() {
+
+        if (this.value === "home") {
+
+            mapSection.hidden = false;
+
+            initializeMap();
+
+            setTimeout(function() {
+                map.invalidateSize();
+            }, 200);
+
+        } else {
+
+            mapSection.hidden = true;
+
+            latitude.value = "";
+            longitude.value = "";
+
+            locationStatus.textContent =
+                "No location selected yet.";
+
+        }
+
+    });
+
+    document.getElementById("bookingForm")
+        .addEventListener("submit", function(event) {
+
+            if (deliveryMethod.value === "home") {
+
+                if (
+                    latitude.value === "" ||
+                    longitude.value === ""
+                ) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Please select your delivery location on the map."
+                    );
+
+                }
+
+            }
+
+        });
+
+</script>
+
+</body>
+</html>

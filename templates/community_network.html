@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Community Network - Smart Farm Connect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 Smart Farm Connect</h1>
+    <p>Community Network Dashboard</p>
+</header>
+
+<main class="container">
+
+    <h2>🤝 Connected Community</h2>
+
+    <p>
+        Smart Farm Connect connects farmers, customers,
+        delivery partners and administrators.
+    </p>
+
+    <div class="card">
+        <h2>🌾 Farmers</h2>
+        <h3>{{ farmer_count }}</h3>
+        <p>Provide fresh farm products.</p>
+    </div>
+
+    <div class="card">
+        <h2>🛒 Customers</h2>
+        <h3>{{ customer_count }}</h3>
+        <p>Browse products and place bookings.</p>
+    </div>
+
+    <div class="card">
+        <h2>🚚 Delivery Partners</h2>
+        <h3>{{ partner_count }}</h3>
+        <p>Help transport products to customers.</p>
+    </div>
+
+    <div class="card">
+        <h2>📦 Total Bookings</h2>
+        <h3>{{ booking_count }}</h3>
+        <p>Bookings created through the platform.</p>
+    </div>
+
+    <div class="card">
+        <h2>🔗 How the Community Connects</h2>
+
+        <p>🌾 Farmers add available products.</p>
+        <h3>↓</h3>
+
+        <p>🛒 Customers browse and book products.</p>
+        <h3>↓</h3>
+
+        <p>🚚 Delivery partners handle home deliveries.</p>
+        <h3>↓</h3>
+
+        <p>🏠 Customers receive their products.</p>
+    </div>
+
+    <a href="{{ url_for('admin') }}">
+        ⬅ Back to Admin Dashboard
+    </a>
+
+</main>
+
+</body>
+</html>

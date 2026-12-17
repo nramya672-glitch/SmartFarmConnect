@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications - Smart Farm Connect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🔔 My Notifications</h1>
+    <p>Smart Farm Connect</p>
+</header>
+
+<nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('customer') }}">Customer Portal</a>
+    <a href="{{ url_for('my_orders') }}">My Orders</a>
+</nav>
+
+<main class="container">
+
+    <h2>Product Updates</h2>
+
+    {% if notifications %}
+
+        {% for notification in notifications %}
+
+            <div class="card">
+
+                <h3>🌱 Product Update</h3>
+
+                <p>{{ notification['message'] }}</p>
+
+                <p>
+                    <strong>Product:</strong>
+                    {{ notification['product_name'] or 'Product unavailable' }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ notification['notification_status'] }}
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    {{ notification['created_at'] }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card">
+            <h3>No Notifications Yet</h3>
+            <p>
+                Product availability and price updates
+                will appear here.
+            </p>
+        </div>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('customer') }}" class="btn">
+        Back to Customer Portal
+    </a>
+
+</main>
+
+</body>
+</html>

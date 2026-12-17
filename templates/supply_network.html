@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supply Network - Smart Farm Connect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 Smart Farm Connect</h1>
+    <p>Farm-to-Customer Supply Network</p>
+</header>
+
+<main class="container">
+
+    <h2>📦 Supply Network Dashboard</h2>
+
+    <p>
+        Follow the journey of farm products from farmers
+        to customers through two delivery branches.
+    </p>
+
+    <div class="card">
+        <h3>🌾 Local Farmers</h3>
+        <p>Farmers add their available products.</p>
+        <h2>↓</h2>
+
+        <h3>📋 Customer Booking</h3>
+        <p>Customers select products and place bookings.</p>
+        <h2>↓</h2>
+
+        <h3>🔀 Delivery Branching</h3>
+        <p>Orders move through one of the following branches.</p>
+    </div>
+
+    <div class="card">
+        <h2>🏪 Branch A — Customer Pickup</h2>
+        <p>Customers collect their booked products.</p>
+
+        <h3>Total Pickup Orders: {{ pickup_orders|length }}</h3>
+
+        {% if pickup_orders %}
+            {% for order in pickup_orders %}
+                <div class="card">
+                    <p><strong>Order ID:</strong> {{ order['id'] }}</p>
+                    <p><strong>Product:</strong> {{ order['product_name'] }}</p>
+                    <p><strong>Farmer:</strong> {{ order['farmer_name'] }}</p>
+                    <p><strong>Status:</strong> {{ order['status'] }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No pickup orders available.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>🚚 Branch B — Home Delivery</h2>
+        <p>Delivery partners transport products to customers.</p>
+
+        <h3>Total Home Delivery Orders: {{ home_orders|length }}</h3>
+
+        {% if home_orders %}
+            {% for order in home_orders %}
+                <div class="card">
+                    <p><strong>Order ID:</strong> {{ order['id'] }}</p>
+                    <p><strong>Product:</strong> {{ order['product_name'] }}</p>
+                    <p><strong>Farmer:</strong> {{ order['farmer_name'] }}</p>
+                    <p><strong>Delivery Partner:</strong>
+                        {{ order['partner_name'] or 'Not assigned' }}
+                    </p>
+                    <p><strong>Status:</strong> {{ order['delivery_status'] }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No home delivery orders available.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>🏠 Customer Receives Product</h2>
+        <p>Products reach customers through pickup or home delivery.</p>
+    </div>
+
+    <a href="{{ url_for('admin') }}">⬅ Back to Admin Dashboard</a>
+
+</main>
+
+</body>
+</html>
